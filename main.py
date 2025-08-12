@@ -89,13 +89,19 @@ def step() -> None:
 square_size = 25
 
 
+is_paused = False
+
+
 def draw_grid(screen: pygame.Surface):
-    global current_grid
+    global current_grid, is_paused
     screen.fill("white")
     for yy in range(gridsizey):
         for xx in range(gridsizex):
             if current_grid[yy][xx]:
-                color = "green"
+                if is_paused:
+                    color = "red"
+                else:
+                    color = "green"
             else:
                 color = "white"
 
@@ -108,7 +114,6 @@ def draw_grid(screen: pygame.Surface):
 
 initialize_grid()
 
-is_paused = False
 changed = []
 draw_grid(screen)
 # flip() the display to put your work on screen
