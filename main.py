@@ -86,10 +86,12 @@ def step() -> None:
     current_grid, other_grid = other_grid, current_grid
 
 
+square_size = 25
+
+
 def draw_grid(screen: pygame.Surface):
     global current_grid
     screen.fill("white")
-    square_size = 25
     for yy in range(gridsizey):
         for xx in range(gridsizex):
             if current_grid[yy][xx]:
@@ -106,6 +108,8 @@ def draw_grid(screen: pygame.Surface):
 
 initialize_grid()
 
+is_paused = False
+
 draw_grid(screen)
 # flip() the display to put your work on screen
 pygame.display.flip()
@@ -115,7 +119,18 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-    step()
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_SPACE:
+                is_paused = not is_paused
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            pos = pygame.mouse.get_pos()
+            xx = int(pos[0] / square_size)
+            yy = pos[1] // square_size
+            if is_legal_coordinate(xx, yy):
+                current_grid[yy][xx] = not current_grid[yy][xx]
+    if not is_paused:
+        step()
+
     draw_grid(screen)
 
     # flip() the display to put your work on screen
