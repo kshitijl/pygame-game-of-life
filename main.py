@@ -109,7 +109,7 @@ def draw_grid(screen: pygame.Surface):
 initialize_grid()
 
 is_paused = False
-
+changed = []
 draw_grid(screen)
 # flip() the display to put your work on screen
 pygame.display.flip()
@@ -122,12 +122,16 @@ while running:
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_SPACE:
                 is_paused = not is_paused
-        if event.type == pygame.MOUSEBUTTONDOWN:
-            pos = pygame.mouse.get_pos()
-            xx = int(pos[0] / square_size)
-            yy = pos[1] // square_size
-            if is_legal_coordinate(xx, yy):
-                current_grid[yy][xx] = not current_grid[yy][xx]
+        if event.type == pygame.MOUSEBUTTONUP:
+            changed = []
+
+    if pygame.mouse.get_pressed()[0]:
+        pos = pygame.mouse.get_pos()
+        xx = int(pos[0] / square_size)
+        yy = pos[1] // square_size
+        if is_legal_coordinate(xx, yy) and ((xx, yy) not in changed):
+            current_grid[yy][xx] = not current_grid[yy][xx]
+            changed.append((xx, yy))
     if not is_paused:
         step()
 
