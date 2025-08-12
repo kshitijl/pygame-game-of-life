@@ -1,4 +1,8 @@
-# Example file showing a basic pygame "game loop"
+# /// script
+# dependencies = [
+#   "pygame"
+# ]
+# ///
 import pygame
 
 # pygame setup
